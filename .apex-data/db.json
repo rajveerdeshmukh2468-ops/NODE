@@ -1,0 +1,214 @@
+{
+  "leaderboards": [
+    {
+      "id": "straight_strip_gtr_spec_local_driver",
+      "uid": "local_driver",
+      "displayName": "Driver 01",
+      "trackId": "straight_strip",
+      "carModel": "gtr_spec",
+      "bestLapMs": 16017,
+      "totalTimeMs": 16017,
+      "bestScore": 8438,
+      "racesCompleted": 6,
+      "primaryPump": "octane102",
+      "pumpSwaps": 0,
+      "bodyColor": "#D92626",
+      "isPublic": true,
+      "updatedAtMs": 1795790811139
+    },
+    {
+      "id": "straight_strip_drift_v8_local_driver",
+      "uid": "local_driver",
+      "displayName": "Driver 01",
+      "trackId": "straight_strip",
+      "carModel": "drift_v8",
+      "bestLapMs": 19262,
+      "totalTimeMs": 19262,
+      "bestScore": 7500,
+      "racesCompleted": 1,
+      "primaryPump": "e85_nitro",
+      "pumpSwaps": 0,
+      "bodyColor": "#E68A00",
+      "isPublic": true,
+      "updatedAtMs": 1795705337809
+    },
+    {
+      "id": "straight_strip_apex_proto_local_driver",
+      "uid": "local_driver",
+      "displayName": "Driver 01",
+      "trackId": "straight_strip",
+      "carModel": "apex_proto",
+      "bestLapMs": 20481,
+      "totalTimeMs": 20481,
+      "bestScore": 7134,
+      "racesCompleted": 1,
+      "primaryPump": "e85_nitro",
+      "pumpSwaps": 0,
+      "bodyColor": "#E68A00",
+      "isPublic": true,
+      "updatedAtMs": 1795705385693
+    }
+  ],
+  "profiles": {
+    "local_driver": {
+      "uid": "local_driver",
+      "credits": 13976,
+      "totalEarned": 13926,
+      "carUpgrades": {
+        "gtr_spec": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 1
+        },
+        "apex_proto": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "drift_v8": {
+          "engine": 1,
+          "gearbox": 1,
+          "brakes": 0,
+          "nitro": 0
+        }
+      },
+      "updatedAtMs": 1795790811137
+    },
+    "verify_driver": {
+      "uid": "verify_driver",
+      "credits": 3979,
+      "totalEarned": 2479,
+      "carUpgrades": {
+        "gtr_spec": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "apex_proto": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "drift_v8": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        }
+      },
+      "updatedAtMs": 1795705639762
+    },
+    "smoke_test_driver": {
+      "uid": "smoke_test_driver",
+      "credits": 5282,
+      "totalEarned": 4282,
+      "carUpgrades": {
+        "gtr_spec": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "apex_proto": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "drift_v8": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "police_supercar": {
+          "engine": 1,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        }
+      },
+      "updatedAtMs": 1795791044124
+    },
+    "smoke_magnite_check": {
+      "uid": "smoke_magnite_check",
+      "credits": 1000,
+      "totalEarned": 0,
+      "carUpgrades": {
+        "gtr_spec": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "apex_proto": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "drift_v8": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "police_supercar": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "magnite_gt": {
+          "engine": 1,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        }
+      },
+      "updatedAtMs": 1795791705742
+    },
+    "smoke_upg_check": {
+      "uid": "smoke_upg_check",
+      "credits": 1000,
+      "totalEarned": 0,
+      "carUpgrades": {
+        "gtr_spec": {
+          "engine": 1,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "apex_proto": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "drift_v8": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "police_supercar": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "magnite_gt": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        }
+      },
+      "updatedAtMs": 1795792298271
+    }
+  }
+}

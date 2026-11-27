@@ -1,0 +1,384 @@
+{
+  "entities": {
+    "LeaderboardRecord": {
+      "title": "LeaderboardRecord",
+      "description": "Per-track, per-car-model personal best leaderboard record keyed by {trackId}_{carModel}_{uid}.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player driver display name.",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[a-zA-Z0-9 _.-]+$"
+        },
+        "trackId": {
+          "type": "string",
+          "description": "Normalized circuit identifier.",
+          "enum": ["apex_gp", "canyon_loop", "straight_strip", "alpine_highway", "city_boulevard"]
+        },
+        "carModel": {
+          "type": "string",
+          "description": "Normalized car model slug.",
+          "enum": ["gtr_spec", "apex_proto", "drift_v8", "police_supercar", "magnite_gt"]
+        },
+        "bestLapMs": {
+          "type": "integer",
+          "description": "Fastest single lap time in milliseconds."
+        },
+        "totalTimeMs": {
+          "type": "integer",
+          "description": "Fastest 3-lap race completion time in milliseconds."
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Highest mechanics leaderboard score achieved."
+        },
+        "racesCompleted": {
+          "type": "integer",
+          "description": "Number of completed races recorded for this track and car model."
+        },
+        "primaryPump": {
+          "type": "string",
+          "description": "Petrol pump fuel type used.",
+          "enum": ["octane95", "octane102", "e85_nitro"]
+        },
+        "pumpSwaps": {
+          "type": "integer",
+          "description": "Number of pit-lane petrol pump swaps executed."
+        },
+        "bodyColor": {
+          "type": "string",
+          "description": "Hex color of the car body.",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Public visibility flag for leaderboard listing."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest personal best update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "trackId",
+        "carModel",
+        "bestLapMs",
+        "totalTimeMs",
+        "bestScore",
+        "racesCompleted",
+        "primaryPump",
+        "pumpSwaps",
+        "bodyColor",
+        "isPublic",
+        "updatedAt"
+      ]
+    },
+    "RaceRun": {
+      "title": "RaceRun",
+      "description": "Historical completed race submission for a player.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Driver display name.",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[a-zA-Z0-9 _.-]+$"
+        },
+        "trackId": {
+          "type": "string",
+          "description": "Circuit identifier.",
+          "enum": ["apex_gp", "canyon_loop", "straight_strip", "alpine_highway", "city_boulevard"]
+        },
+        "carModel": {
+          "type": "string",
+          "description": "Car model slug.",
+          "enum": ["gtr_spec", "apex_proto", "drift_v8", "police_supercar", "magnite_gt"]
+        },
+        "mode": {
+          "type": "string",
+          "description": "Race mode.",
+          "enum": ["grand_prix", "time_trial"]
+        },
+        "position": {
+          "type": "integer",
+          "description": "Finishing position."
+        },
+        "totalCars": {
+          "type": "integer",
+          "description": "Total cars in race."
+        },
+        "bestLapMs": {
+          "type": "integer",
+          "description": "Fastest lap in milliseconds."
+        },
+        "totalTimeMs": {
+          "type": "integer",
+          "description": "Total race completion time in milliseconds."
+        },
+        "primaryPump": {
+          "type": "string",
+          "description": "Primary petrol pump fuel type used.",
+          "enum": ["octane95", "octane102", "e85_nitro"]
+        },
+        "pumpSwaps": {
+          "type": "integer",
+          "description": "Number of pit-lane petrol pump swaps."
+        },
+        "totalScore": {
+          "type": "integer",
+          "description": "Calculated mechanics leaderboard score."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Public visibility flag."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of race submission."
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "trackId",
+        "carModel",
+        "mode",
+        "position",
+        "totalCars",
+        "bestLapMs",
+        "totalTimeMs",
+        "primaryPump",
+        "pumpSwaps",
+        "totalScore",
+        "isPublic",
+        "createdAt"
+      ]
+    },
+    "GhostReplay": {
+      "title": "GhostReplay",
+      "description": "Personal best lap replay frames for Ghost Mode, keyed by {trackId}_{carModel}_{uid}.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "trackId": {
+          "type": "string",
+          "description": "Normalized circuit identifier.",
+          "enum": ["apex_gp", "canyon_loop", "straight_strip", "alpine_highway", "city_boulevard"]
+        },
+        "carModel": {
+          "type": "string",
+          "description": "Normalized car model slug.",
+          "enum": ["gtr_spec", "apex_proto", "drift_v8", "police_supercar", "magnite_gt"]
+        },
+        "bestLapMs": {
+          "type": "integer",
+          "description": "Fastest recorded lap time in milliseconds."
+        },
+        "aeroKit": {
+          "type": "string",
+          "description": "Aero kit used during the recorded lap.",
+          "enum": ["street", "gt_wing", "time_attack"]
+        },
+        "bodyColor": {
+          "type": "string",
+          "description": "Hex color of the car.",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "frames": {
+          "type": "array",
+          "description": "Ordered 10Hz telemetry frames (t, x, z, ry, st) for the personal best lap."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the ghost replay was saved."
+        }
+      },
+      "required": [
+        "uid",
+        "trackId",
+        "carModel",
+        "bestLapMs",
+        "aeroKit",
+        "bodyColor",
+        "frames",
+        "updatedAt"
+      ]
+    },
+    "MechanicLog": {
+      "title": "MechanicLog",
+      "description": "Per-session pit stop and fuel swap telemetry history for a player.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Driver display name.",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[a-zA-Z0-9 _.-]+$"
+        },
+        "trackId": {
+          "type": "string",
+          "description": "Normalized circuit identifier.",
+          "enum": ["apex_gp", "canyon_loop", "straight_strip", "alpine_highway", "city_boulevard"]
+        },
+        "carModel": {
+          "type": "string",
+          "description": "Normalized car model slug.",
+          "enum": ["gtr_spec", "apex_proto", "drift_v8", "police_supercar", "magnite_gt"]
+        },
+        "primaryPump": {
+          "type": "string",
+          "description": "Most used petrol pump fuel type in the session.",
+          "enum": ["octane95", "octane102", "e85_nitro"]
+        },
+        "pitAttempts": {
+          "type": "integer",
+          "description": "Total pit stop and fuel swap attempts in the session."
+        },
+        "successfulSwaps": {
+          "type": "integer",
+          "description": "Number of clean, successful fuel swaps completed."
+        },
+        "swapSuccessRatePct": {
+          "type": "number",
+          "description": "Percentage (0-100) of successful fuel swaps."
+        },
+        "avgEntrySpeedKmh": {
+          "type": "number",
+          "description": "Average pit-lane entry speed in km/h."
+        },
+        "avgExitSpeedKmh": {
+          "type": "number",
+          "description": "Average pit-lane exit speed in km/h."
+        },
+        "avgPitDurationMs": {
+          "type": "integer",
+          "description": "Average pit stop duration in milliseconds."
+        },
+        "pitEvents": {
+          "type": "array",
+          "description": "Bounded list (1-20) of pit stop event telemetry records for the session."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the log entry was created."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "trackId",
+        "carModel",
+        "primaryPump",
+        "pitAttempts",
+        "successfulSwaps",
+        "swapSuccessRatePct",
+        "avgEntrySpeedKmh",
+        "avgExitSpeedKmh",
+        "avgPitDurationMs",
+        "pitEvents",
+        "createdAt"
+      ]
+    },
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Private player economy profile storing total cash credits and purchased per-car upgrade levels.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "credits": {
+          "type": "integer",
+          "description": "Current spendable in-game cash balance."
+        },
+        "totalEarned": {
+          "type": "integer",
+          "description": "Cumulative career prize credits earned."
+        },
+        "carUpgrades": {
+          "type": "object",
+          "description": "Per-car-model upgrade levels (0-5) for engine, gearbox, brakes, and nitro."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest balance or upgrade update."
+        }
+      },
+      "required": [
+        "uid",
+        "credits",
+        "totalEarned",
+        "carUpgrades",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/leaderboards/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardRecord" },
+      "description": "Per-track, per-car-model personal best records keyed as {trackId}_{carModel}_{uid}."
+    },
+    "/race_runs/{runId}": {
+      "schema": { "$ref": "#/entities/RaceRun" },
+      "description": "Chronological race completion history per player."
+    },
+    "/ghosts/{ghostId}": {
+      "schema": { "$ref": "#/entities/GhostReplay" },
+      "description": "Private per-player personal best ghost replay keyed as {trackId}_{carModel}_{uid}."
+    },
+    "/mechanic_logs/{logId}": {
+      "schema": { "$ref": "#/entities/MechanicLog" },
+      "description": "Private per-player pit stop performance history entries."
+    },
+    "/player_profiles/{uid}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Private player wallet and per-car upgrade levels keyed by Firebase Auth UID."
+    }
+  }
+}

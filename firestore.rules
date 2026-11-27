@@ -1,0 +1,341 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Startup health check document
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+    }
+
+    // Reusable hardened primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 192 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidTrack(trackId) {
+      return trackId is string && trackId.size() <= 32 && trackId in ['apex_gp', 'canyon_loop', 'straight_strip', 'alpine_highway', 'city_boulevard'];
+    }
+
+    function isValidCarModel(carModel) {
+      return carModel is string && carModel.size() <= 32 && carModel in ['gtr_spec', 'apex_proto', 'drift_v8', 'police_supercar', 'magnite_gt'];
+    }
+
+    function isValidAero(aero) {
+      return aero is string && aero.size() <= 16 && aero in ['street', 'gt_wing', 'time_attack'];
+    }
+
+    function isValidPump(pump) {
+      return pump is string && pump.size() <= 16 && pump in ['octane95', 'octane102', 'e85_nitro'];
+    }
+
+    function isValidLeaderboardDoc(data) {
+      return data.keys().hasAll([
+        'uid', 'displayName', 'trackId', 'carModel', 'bestLapMs', 'totalTimeMs',
+        'bestScore', 'racesCompleted', 'primaryPump', 'pumpSwaps', 'bodyColor',
+        'isPublic', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid', 'displayName', 'trackId', 'carModel', 'bestLapMs', 'totalTimeMs',
+        'bestScore', 'racesCompleted', 'primaryPump', 'pumpSwaps', 'bodyColor',
+        'isPublic', 'updatedAt'
+      ])
+      && isValidId(data.uid)
+      && data.uid == request.auth.uid
+      && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 24
+      && data.displayName.matches('^[a-zA-Z0-9 _.-]+$')
+      && isValidTrack(data.trackId)
+      && isValidCarModel(data.carModel)
+      && data.bestLapMs is int && data.bestLapMs >= 5000 && data.bestLapMs <= 3600000
+      && data.totalTimeMs is int && data.totalTimeMs >= 5000 && data.totalTimeMs <= 10800000
+      && data.bestScore is int && data.bestScore >= 0 && data.bestScore <= 100000
+      && data.racesCompleted is int && data.racesCompleted >= 1 && data.racesCompleted <= 100000
+      && isValidPump(data.primaryPump)
+      && data.pumpSwaps is int && data.pumpSwaps >= 0 && data.pumpSwaps <= 50
+      && data.bodyColor is string && data.bodyColor.size() == 7 && data.bodyColor.matches('^#[0-9A-Fa-f]{6}$')
+      && data.isPublic is bool && data.isPublic == true
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidRaceRun(data) {
+      return data.keys().hasAll([
+        'ownerId', 'displayName', 'trackId', 'carModel', 'mode', 'position',
+        'totalCars', 'bestLapMs', 'totalTimeMs', 'primaryPump', 'pumpSwaps',
+        'totalScore', 'isPublic', 'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'ownerId', 'displayName', 'trackId', 'carModel', 'mode', 'position',
+        'totalCars', 'bestLapMs', 'totalTimeMs', 'primaryPump', 'pumpSwaps',
+        'totalScore', 'isPublic', 'createdAt'
+      ])
+      && isValidId(data.ownerId)
+      && data.ownerId == request.auth.uid
+      && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 24
+      && data.displayName.matches('^[a-zA-Z0-9 _.-]+$')
+      && isValidTrack(data.trackId)
+      && isValidCarModel(data.carModel)
+      && data.mode is string && data.mode.size() <= 16 && data.mode in ['grand_prix', 'time_trial']
+      && data.position is int && data.position >= 1 && data.position <= 4
+      && data.totalCars is int && data.totalCars >= 1 && data.totalCars <= 4
+      && data.bestLapMs is int && data.bestLapMs >= 5000 && data.bestLapMs <= 3600000
+      && data.totalTimeMs is int && data.totalTimeMs >= 5000 && data.totalTimeMs <= 10800000
+      && isValidPump(data.primaryPump)
+      && data.pumpSwaps is int && data.pumpSwaps >= 0 && data.pumpSwaps <= 50
+      && data.totalScore is int && data.totalScore >= 0 && data.totalScore <= 100000
+      && data.isPublic is bool && data.isPublic == true
+      && data.createdAt is timestamp;
+    }
+
+    function isValidGhostFrameSample(frame) {
+      return frame is map
+        && frame.keys().hasAll(['t', 'x', 'z', 'ry', 'st'])
+        && frame.keys().hasOnly(['t', 'x', 'z', 'ry', 'st'])
+        && frame.t is int && frame.t >= 0 && frame.t <= 3600000
+        && frame.x is number
+        && frame.z is number
+        && frame.ry is number
+        && frame.st is number;
+    }
+
+    function isValidGhostReplay(data) {
+      return data.keys().hasAll([
+        'uid', 'trackId', 'carModel', 'bestLapMs', 'aeroKit', 'bodyColor', 'frames', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid', 'trackId', 'carModel', 'bestLapMs', 'aeroKit', 'bodyColor', 'frames', 'updatedAt'
+      ])
+      && isValidId(data.uid)
+      && data.uid == request.auth.uid
+      && isValidTrack(data.trackId)
+      && isValidCarModel(data.carModel)
+      && data.bestLapMs is int && data.bestLapMs >= 5000 && data.bestLapMs <= 3600000
+      && isValidAero(data.aeroKit)
+      && data.bodyColor is string && data.bodyColor.size() == 7 && data.bodyColor.matches('^#[0-9A-Fa-f]{6}$')
+      && data.frames is list && data.frames.size() >= 10 && data.frames.size() <= 1800
+      && isValidGhostFrameSample(data.frames[0])
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidPitEventSample(ev) {
+      return ev is map
+        && ev.keys().hasAll([
+          'bay', 'fromPump', 'toPump', 'entryKmh', 'exitKmh', 'success', 'durationMs', 'reason'
+        ])
+        && ev.keys().hasOnly([
+          'bay', 'fromPump', 'toPump', 'entryKmh', 'exitKmh', 'success', 'durationMs', 'reason'
+        ])
+        && ev.bay is int && ev.bay >= 1 && ev.bay <= 3
+        && isValidPump(ev.fromPump)
+        && isValidPump(ev.toPump)
+        && ev.entryKmh is number && ev.entryKmh >= 0 && ev.entryKmh <= 400
+        && ev.exitKmh is number && ev.exitKmh >= 0 && ev.exitKmh <= 400
+        && ev.success is bool
+        && ev.durationMs is int && ev.durationMs >= 0 && ev.durationMs <= 120000
+        && ev.reason is string && ev.reason.size() <= 16
+        && ev.reason in ['clean', 'overspeed', 'early_exit', 'wall_contact'];
+    }
+
+    function isValidMechanicLog(data) {
+      return data.keys().hasAll([
+        'uid', 'displayName', 'trackId', 'carModel', 'primaryPump',
+        'pitAttempts', 'successfulSwaps', 'swapSuccessRatePct',
+        'avgEntrySpeedKmh', 'avgExitSpeedKmh', 'avgPitDurationMs',
+        'pitEvents', 'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'uid', 'displayName', 'trackId', 'carModel', 'primaryPump',
+        'pitAttempts', 'successfulSwaps', 'swapSuccessRatePct',
+        'avgEntrySpeedKmh', 'avgExitSpeedKmh', 'avgPitDurationMs',
+        'pitEvents', 'createdAt'
+      ])
+      && isValidId(data.uid)
+      && data.uid == request.auth.uid
+      && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 24
+      && data.displayName.matches('^[a-zA-Z0-9 _.-]+$')
+      && isValidTrack(data.trackId)
+      && isValidCarModel(data.carModel)
+      && isValidPump(data.primaryPump)
+      && data.pitAttempts is int && data.pitAttempts >= 1 && data.pitAttempts <= 50
+      && data.successfulSwaps is int && data.successfulSwaps >= 0 && data.successfulSwaps <= data.pitAttempts
+      && data.swapSuccessRatePct is number && data.swapSuccessRatePct >= 0 && data.swapSuccessRatePct <= 100
+      && data.avgEntrySpeedKmh is number && data.avgEntrySpeedKmh >= 0 && data.avgEntrySpeedKmh <= 400
+      && data.avgExitSpeedKmh is number && data.avgExitSpeedKmh >= 0 && data.avgExitSpeedKmh <= 400
+      && data.avgPitDurationMs is int && data.avgPitDurationMs >= 0 && data.avgPitDurationMs <= 120000
+      && data.pitEvents is list && data.pitEvents.size() >= 1 && data.pitEvents.size() <= 20
+      && isValidPitEventSample(data.pitEvents[0])
+      && data.createdAt is timestamp;
+    }
+
+    match /leaderboards/{entryId} {
+      allow get: if isValidId(entryId) && existing().isPublic == true;
+      allow list: if resource.data.isPublic == true;
+      allow create: if isVerifiedUser()
+        && isValidId(entryId)
+        && isValidLeaderboardDoc(incoming())
+        && entryId == (incoming().trackId + '_' + incoming().carModel + '_' + request.auth.uid)
+        && incoming().racesCompleted == 1
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(entryId)
+        && existing().uid == request.auth.uid
+        && isValidLeaderboardDoc(incoming())
+        && entryId == (incoming().trackId + '_' + incoming().carModel + '_' + request.auth.uid)
+        && incoming().uid == existing().uid
+        && incoming().trackId == existing().trackId
+        && incoming().carModel == existing().carModel
+        && incoming().isPublic == existing().isPublic
+        && incoming().updatedAt == request.time
+        && incoming().racesCompleted == existing().racesCompleted + 1
+        && incoming().bestLapMs <= existing().bestLapMs
+        && incoming().totalTimeMs <= existing().totalTimeMs
+        && incoming().bestScore >= existing().bestScore
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'bestLapMs', 'totalTimeMs', 'bestScore',
+          'racesCompleted', 'primaryPump', 'pumpSwaps', 'bodyColor', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser()
+        && isValidId(entryId)
+        && existing().uid == request.auth.uid;
+    }
+
+    match /race_runs/{runId} {
+      allow get: if isValidId(runId) && existing().isPublic == true;
+      allow list: if resource.data.isPublic == true;
+      allow create: if isVerifiedUser()
+        && isValidId(runId)
+        && isValidRaceRun(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedUser()
+        && isValidId(runId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    match /ghosts/{ghostId} {
+      allow get: if isVerifiedUser()
+        && isValidId(ghostId)
+        && existing().uid == request.auth.uid;
+      allow list: if false;
+      allow create: if isVerifiedUser()
+        && isValidId(ghostId)
+        && isValidGhostReplay(incoming())
+        && ghostId == (incoming().trackId + '_' + incoming().carModel + '_' + request.auth.uid)
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(ghostId)
+        && existing().uid == request.auth.uid
+        && isValidGhostReplay(incoming())
+        && ghostId == (incoming().trackId + '_' + incoming().carModel + '_' + request.auth.uid)
+        && incoming().uid == existing().uid
+        && incoming().trackId == existing().trackId
+        && incoming().carModel == existing().carModel
+        && incoming().bestLapMs <= existing().bestLapMs
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'bestLapMs', 'aeroKit', 'bodyColor', 'frames', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser()
+        && isValidId(ghostId)
+        && existing().uid == request.auth.uid;
+    }
+
+    match /mechanic_logs/{logId} {
+      allow get: if isVerifiedUser()
+        && isValidId(logId)
+        && existing().uid == request.auth.uid;
+      allow list: if isVerifiedUser()
+        && resource.data.uid == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(logId)
+        && isValidMechanicLog(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedUser()
+        && isValidId(logId)
+        && existing().uid == request.auth.uid;
+    }
+
+    function isValidUpgradeSet(u) {
+      return u is map
+        && u.keys().hasAll(['engine', 'gearbox', 'brakes', 'nitro'])
+        && u.keys().hasOnly(['engine', 'gearbox', 'brakes', 'nitro'])
+        && u.engine is int && u.engine >= 0 && u.engine <= 5
+        && u.gearbox is int && u.gearbox >= 0 && u.gearbox <= 5
+        && u.brakes is int && u.brakes >= 0 && u.brakes <= 5
+        && u.nitro is int && u.nitro >= 0 && u.nitro <= 5;
+    }
+
+    function isValidCarUpgradesMap(m) {
+      return m is map
+        && m.keys().hasAll(['gtr_spec', 'apex_proto', 'drift_v8'])
+        && m.keys().hasOnly(['gtr_spec', 'apex_proto', 'drift_v8', 'police_supercar', 'magnite_gt'])
+        && isValidUpgradeSet(m.gtr_spec)
+        && isValidUpgradeSet(m.apex_proto)
+        && isValidUpgradeSet(m.drift_v8)
+        && (!('police_supercar' in m) || isValidUpgradeSet(m.police_supercar))
+        && (!('magnite_gt' in m) || isValidUpgradeSet(m.magnite_gt));
+    }
+
+    function isValidPlayerProfile(data) {
+      return data.keys().hasAll(['uid', 'credits', 'totalEarned', 'carUpgrades', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'credits', 'totalEarned', 'carUpgrades', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.credits is int && data.credits >= 0 && data.credits <= 10000000
+        && data.totalEarned is int && data.totalEarned >= 0 && data.totalEarned <= 10000000
+        && isValidCarUpgradesMap(data.carUpgrades)
+        && data.updatedAt is timestamp;
+    }
+
+    match /player_profiles/{uid} {
+      allow get: if isVerifiedUser()
+        && isValidId(uid)
+        && uid == request.auth.uid
+        && existing().uid == request.auth.uid;
+      allow list: if false;
+      allow create: if isVerifiedUser()
+        && isValidId(uid)
+        && uid == request.auth.uid
+        && isValidPlayerProfile(incoming())
+        && incoming().credits <= 50000
+        && incoming().totalEarned <= 50000
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(uid)
+        && uid == request.auth.uid
+        && existing().uid == request.auth.uid
+        && isValidPlayerProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().totalEarned >= existing().totalEarned
+        && (incoming().totalEarned - existing().totalEarned) <= 25000
+        && (incoming().credits - existing().credits) <= 25000
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'credits', 'totalEarned', 'carUpgrades', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser()
+        && isValidId(uid)
+        && uid == request.auth.uid
+        && existing().uid == request.auth.uid;
+    }
+  }
+}

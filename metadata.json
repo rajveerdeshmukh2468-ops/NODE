@@ -1,0 +1,6 @@
+{
+  "name": "Apex Circuit GT",
+  "description": "3D PC car racing game featuring real-time car customization, pit-lane petrol pump fuel switching, and mechanics leaderboard scoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
