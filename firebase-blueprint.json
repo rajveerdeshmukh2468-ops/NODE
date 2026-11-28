@@ -27,7 +27,7 @@
         "carModel": {
           "type": "string",
           "description": "Normalized car model slug.",
-          "enum": ["gtr_spec", "apex_proto", "drift_v8", "police_supercar", "magnite_gt"]
+          "enum": ["gtr_spec", "apex_proto", "drift_v8", "police_supercar", "magnite_gt", "aventador", "f1_car"]
         },
         "bestLapMs": {
           "type": "integer",
@@ -114,7 +114,7 @@
         "carModel": {
           "type": "string",
           "description": "Car model slug.",
-          "enum": ["gtr_spec", "apex_proto", "drift_v8", "police_supercar", "magnite_gt"]
+          "enum": ["gtr_spec", "apex_proto", "drift_v8", "police_supercar", "magnite_gt", "aventador", "f1_car"]
         },
         "mode": {
           "type": "string",
@@ -197,7 +197,7 @@
         "carModel": {
           "type": "string",
           "description": "Normalized car model slug.",
-          "enum": ["gtr_spec", "apex_proto", "drift_v8", "police_supercar", "magnite_gt"]
+          "enum": ["gtr_spec", "apex_proto", "drift_v8", "police_supercar", "magnite_gt", "aventador", "f1_car"]
         },
         "bestLapMs": {
           "type": "integer",
@@ -263,7 +263,7 @@
         "carModel": {
           "type": "string",
           "description": "Normalized car model slug.",
-          "enum": ["gtr_spec", "apex_proto", "drift_v8", "police_supercar", "magnite_gt"]
+          "enum": ["gtr_spec", "apex_proto", "drift_v8", "police_supercar", "magnite_gt", "aventador", "f1_car"]
         },
         "primaryPump": {
           "type": "string",

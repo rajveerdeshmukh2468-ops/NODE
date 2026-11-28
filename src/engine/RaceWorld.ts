@@ -611,6 +611,8 @@ export class RaceWorld {
       drift_v8: { ...upgrades.drift_v8 },
       police_supercar: { ...upgrades.police_supercar },
       magnite_gt: { ...upgrades.magnite_gt },
+      aventador: { ...upgrades.aventador },
+      f1_car: { ...upgrades.f1_car },
     };
     this.playerCar.setUpgradeLevels(this.carUpgrades[this.carConfig.carModel]);
   }

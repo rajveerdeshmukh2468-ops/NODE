@@ -565,6 +565,24 @@ export default function App() {
           rimStyle: 'five_spoke',
           rimFinish: 'silver',
         });
+      } else if (modelId === 'aventador') {
+        handleCarConfigChange({
+          ...carConfig,
+          carModel: 'aventador',
+          bodyColor: '#E68A00',
+          paintFinish: 'metallic',
+          rimStyle: 'mesh_forged',
+          rimFinish: 'anthracite',
+        });
+      } else if (modelId === 'f1_car') {
+        handleCarConfigChange({
+          ...carConfig,
+          carModel: 'f1_car',
+          bodyColor: '#D92626',
+          paintFinish: 'gloss',
+          rimStyle: 'turbofan',
+          rimFinish: 'anthracite',
+        });
       } else {
         handleCarConfigChange({ ...carConfig, carModel: modelId });
       }

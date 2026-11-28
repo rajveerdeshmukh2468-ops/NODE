@@ -37,7 +37,7 @@ service cloud.firestore {
     }
 
     function isValidCarModel(carModel) {
-      return carModel is string && carModel.size() <= 32 && carModel in ['gtr_spec', 'apex_proto', 'drift_v8', 'police_supercar', 'magnite_gt'];
+      return carModel is string && carModel.size() <= 32 && carModel in ['gtr_spec', 'apex_proto', 'drift_v8', 'police_supercar', 'magnite_gt', 'aventador', 'f1_car'];
     }
 
     function isValidAero(aero) {
@@ -287,12 +287,14 @@ service cloud.firestore {
     function isValidCarUpgradesMap(m) {
       return m is map
         && m.keys().hasAll(['gtr_spec', 'apex_proto', 'drift_v8'])
-        && m.keys().hasOnly(['gtr_spec', 'apex_proto', 'drift_v8', 'police_supercar', 'magnite_gt'])
+        && m.keys().hasOnly(['gtr_spec', 'apex_proto', 'drift_v8', 'police_supercar', 'magnite_gt', 'aventador', 'f1_car'])
         && isValidUpgradeSet(m.gtr_spec)
         && isValidUpgradeSet(m.apex_proto)
         && isValidUpgradeSet(m.drift_v8)
         && (!('police_supercar' in m) || isValidUpgradeSet(m.police_supercar))
-        && (!('magnite_gt' in m) || isValidUpgradeSet(m.magnite_gt));
+        && (!('magnite_gt' in m) || isValidUpgradeSet(m.magnite_gt))
+        && (!('aventador' in m) || isValidUpgradeSet(m.aventador))
+        && (!('f1_car' in m) || isValidUpgradeSet(m.f1_car));
     }
 
     function isValidPlayerProfile(data) {

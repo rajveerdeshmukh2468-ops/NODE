@@ -18,7 +18,9 @@ export type CarModelId =
   | 'apex_proto'
   | 'drift_v8'
   | 'police_supercar'
-  | 'magnite_gt';
+  | 'magnite_gt'
+  | 'aventador'
+  | 'f1_car';
 
 export type TrackThemeId =
   | 'alpine_highway'
@@ -442,6 +444,26 @@ export const CAR_MODELS: Record<CarModelId, CarModelSpec> = {
     gripBonus: 1.06,
     driftFactor: 0.95,
   },
+  aventador: {
+    id: 'aventador',
+    label: 'Lamborghini Aventador',
+    classLabel: 'V12 Hyper-Wedge',
+    description: '6.5L V12 AWD flagship supercar with razor wedge nose, Y-pattern LED DRLs, side intakes & center exhaust.',
+    speedBonus: 1.1,
+    accelBonus: 1.11,
+    gripBonus: 1.09,
+    driftFactor: 0.96,
+  },
+  f1_car: {
+    id: 'f1_car',
+    label: 'Apex F1-26',
+    classLabel: 'Formula 1 Open-Wheel',
+    description: 'Carbon-monocoque Formula 1 single-seater with Halo cockpit, multi-element wings, ground-effect sidepods & extreme downforce.',
+    speedBonus: 1.09,
+    accelBonus: 1.15,
+    gripBonus: 1.22,
+    driftFactor: 0.78,
+  },
 };
 
 export type PaintFinish = 'gloss' | 'metallic' | 'matte';
@@ -834,6 +856,8 @@ export function createAllDefaultUpgrades(): Record<CarModelId, CarUpgradeLevels>
     drift_v8: createDefaultCarUpgrades(),
     police_supercar: createDefaultCarUpgrades(),
     magnite_gt: createDefaultCarUpgrades(),
+    aventador: createDefaultCarUpgrades(),
+    f1_car: createDefaultCarUpgrades(),
   };
 }
 

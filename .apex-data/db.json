@@ -209,6 +209,100 @@
         }
       },
       "updatedAtMs": 1795792298271
+    },
+    "smoke_aventador": {
+      "uid": "smoke_aventador",
+      "credits": 1000,
+      "totalEarned": 0,
+      "carUpgrades": {
+        "gtr_spec": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "apex_proto": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "drift_v8": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "police_supercar": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "magnite_gt": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "aventador": {
+          "engine": 1,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        }
+      },
+      "updatedAtMs": 1795881882014
+    },
+    "smoke_f1": {
+      "uid": "smoke_f1",
+      "credits": 1000,
+      "totalEarned": 0,
+      "carUpgrades": {
+        "gtr_spec": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "apex_proto": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "drift_v8": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "police_supercar": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "magnite_gt": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "aventador": {
+          "engine": 0,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        },
+        "f1_car": {
+          "engine": 1,
+          "gearbox": 0,
+          "brakes": 0,
+          "nitro": 0
+        }
+      },
+      "updatedAtMs": 1795882482230
     }
   }
 }

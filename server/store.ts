@@ -152,7 +152,9 @@ export class LocalJsonStore {
       if (
         !existing.carUpgrades ||
         !existing.carUpgrades.police_supercar ||
-        !existing.carUpgrades.magnite_gt
+        !existing.carUpgrades.magnite_gt ||
+        !existing.carUpgrades.aventador ||
+        !existing.carUpgrades.f1_car
       ) {
         const normalized: PlayerProfile = {
           ...existing,

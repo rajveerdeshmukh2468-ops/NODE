@@ -73,6 +73,8 @@ function getBuildTierLabel(totalStages: number): string {
 }
 
 function getBaseHp(carModel: CarModelId): number {
+  if (carModel === 'f1_car') return 950;
+  if (carModel === 'aventador') return 770;
   if (carModel === 'police_supercar') return 635;
   if (carModel === 'apex_proto') return 620;
   if (carModel === 'drift_v8') return 590;

@@ -218,7 +218,23 @@ export function GarageDock({ config, upgrades, onChange, onOpenShop }: GarageDoc
                                   rimStyle: 'five_spoke',
                                   rimFinish: 'silver',
                                 })
-                              : update({ carModel: id })
+                              : id === 'aventador'
+                                ? update({
+                                    carModel: 'aventador',
+                                    bodyColor: '#E68A00',
+                                    paintFinish: 'metallic',
+                                    rimStyle: 'mesh_forged',
+                                    rimFinish: 'anthracite',
+                                  })
+                                : id === 'f1_car'
+                                  ? update({
+                                      carModel: 'f1_car',
+                                      bodyColor: '#D92626',
+                                      paintFinish: 'gloss',
+                                      rimStyle: 'turbofan',
+                                      rimFinish: 'anthracite',
+                                    })
+                                  : update({ carModel: id })
                         }
                         className={`px-2.5 py-1.5 text-xs font-medium rounded border transition-colors whitespace-nowrap cursor-pointer ${
                           config.carModel === id

@@ -30,7 +30,7 @@ function normalizeCarUpgrades(raw: unknown): Record<CarModelId, CarUpgradeLevels
   if (!raw || typeof raw !== 'object') return defaults;
   const src = raw as Record<string, unknown>;
   (
-    ['gtr_spec', 'apex_proto', 'drift_v8', 'police_supercar', 'magnite_gt'] as CarModelId[]
+    ['gtr_spec', 'apex_proto', 'drift_v8', 'police_supercar', 'magnite_gt', 'aventador', 'f1_car'] as CarModelId[]
   ).forEach((carId) => {
     const item = src[carId];
     if (item && typeof item === 'object') {
